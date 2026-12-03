@@ -12,3 +12,12 @@ html/_test/
 /LabBookHTML.cls
 /build-error.txt
 __pycache__/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.toc
+*.fdb_latexmk
+*.fls
+*.log
+*.xml

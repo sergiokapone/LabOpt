@@ -1,0 +1,38 @@
+% !TeX program = lualatex
+% HTML (lwarp) variant of LabWork.tex. Sources of the HTML pipeline live in html/; html/build-html.ps1 copies this file
+% to the project root for the build and removes it (and everything lwarp makes) afterwards.
+\documentclass{LabBookHTML}
+\usetikzlibrary{shapes}
+\addbibresource{./bibliography/optics.bib}
+
+\title{Оптика}
+\author{С.~М. Пономаренко, В.~В. Іванова}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+% Interferention: theory (a \part with sections), then three lab works; the same order as LabWork.tex
+\newcommand{\ChaptersInterferention}{Lab5_3p1,Lab5_3p2,Lab5_4}
+\renewcommand{\theequation}{\thepart.\arabic{equation}}
+\renewcommand{\thefigure}{\thepart.\arabic{figure}}
+\htmlinput{Interferention/Interferention}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\multiinclude{\ChaptersInterferention}[]
+% Difraction
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}
+\renewcommand{\theequation}{\thepart.\arabic{equation}}
+\renewcommand{\thefigure}{\thepart.\arabic{figure}}
+\htmlinput{Difraction/Difraction}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\multiinclude{Lab5_5}[]
+% Polarization
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}
+\renewcommand{\theequation}{\thepart.\arabic{equation}}
+\renewcommand{\thefigure}{\thepart.\arabic{figure}}
+\htmlinput{Polarization/Polarization}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\multiinclude{Lab5_7}[]
+\end{document}
